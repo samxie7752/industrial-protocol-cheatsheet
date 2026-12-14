@@ -1,5 +1,7 @@
 # Industrial Protocol Field Cheatsheet (SCADA · PLC · IIoT)
 
+**English** | [简体中文](./README.zh-CN.md)
+
 Practical, field-tested reference tables, bitfield layouts, real packet examples, and copy-paste decoding snippets for **OPC UA**, **Modbus RTU/TCP**, **IEC 60870-5-104 (CP56Time2a)**, and **4–20 mA PLC Analog Scaling**.
 
 > **Prefer an interactive browser-local decoder?**
