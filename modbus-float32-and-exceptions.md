@@ -109,6 +109,14 @@ float modbus_regs_to_float32_cdab(uint16_t reg0, uint16_t reg1) {
 }
 ```
 
+### Field Verification Caveats: Two-Point Checks, Torn Reads, and Config Keys
+
+- **Absurd exponents are a filter, not proof (do a two-point check):** Wrong byte order does not always produce `e-41` or `NaN`—it can quietly land on a physically plausible number. For example, `1234.0` in IEEE 754 big-endian is `0x449A4000`; word-swapping it (`CDAB`) gives `0x4000449A` ≈ **`2.004`**, which looks like a normal flow or temperature reading while being off by ~600×. Always verify byte order at **two distinct operating points** or against a second register with a known ratio (e.g., line-to-line vs. phase voltage, `√3 ≈ 1.732`).
+- **Steady wrong value vs. flickering value (torn reads):** An endianness mismatch produces a wrong but *steady* value when the measured quantity is stable. If a steady-state reading jumps or flickers on every poll, suspect a **torn (non-atomic) read**—the two 16-bit registers were fetched in separate requests (or split across two `FC03` frames by a polling optimizer) while the device updated the float in between. Read both registers atomically in a single `FC03`/`FC04` request, or read twice and accept only matching pairs.
+- **Keep byte order in config, not hardcoded branches:** Key byte-order profiles in your collector configuration by `(vendor, model, firmware)` rather than hardcoding per-vendor rules in decoder code—minor firmware updates on the same meter model occasionally flip word order without a changelog note.
+
+*Thanks to [@zediot](https://dev.to/zediot/comment/3palo) on DEV.to for the `1234.0` counterexample and torn-read distinction.*
+
 ---
 
 ## 4. Modbus Exception Codes (`0x01–0x0B`)
