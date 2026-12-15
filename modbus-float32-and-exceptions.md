@@ -58,8 +58,8 @@ For example, `123.45` (standard IEEE 754 big-endian hex `42 F6 E6 66`) appears o
 
 | Byte Order | Common Name | Typical Vendors / PLCs | Wire Hex (`Reg0` `Reg1`) | `Reg[0]` | `Reg[1]` |
 |---|---|---|---|---|---|
-| **`ABCD`** | Big-Endian | Modicon, Siemens, standard network order | `42 F6 E6 66` | `0x42F6` | `0xE666` |
-| **`CDAB`** | Word-Swapped / Mid-Little | **Most common in smart meters, VFDs, Omron, Mitsubishi, Chinese meters** | `E6 66 42 F6` | `0xE666` | `0x42F6` |
+| **`ABCD`** | Big-Endian | Siemens, standard network order (varies by PLC family/firmware) | `42 F6 E6 66` | `0x42F6` | `0xE666` |
+| **`CDAB`** | Word-Swapped / Mid-Little | **Widely used in smart meters, VFDs, Omron, Mitsubishi, classic Modicon/Schneider** | `E6 66 42 F6` | `0xE666` | `0x42F6` |
 | **`BADC`** | Byte-Swapped / Mid-Big | Legacy serial gateways & select telemetry RTUs | `F6 42 66 E6` | `0xF642` | `0x66E6` |
 | **`DCBA`** | Little-Endian | Direct x86/ARM memory dumps | `66 E6 F6 42` | `0x66E6` | `0xF642` |
 
@@ -123,6 +123,7 @@ When a slave rejects a request, it sets **Bit 7 (`+ 0x80`)** on the Function Cod
 | `0x04` | [**Slave Device Failure**](https://scadacodec.com/modbus-exception-code/0x04-slave-device-failure/) | `01 83 04 40 F3` | `00 01 00 00 00 03 01 83 04` | An unrecoverable internal error occurred while the slave was attempting to perform the requested action. |
 | `0x05` | [**Acknowledge**](https://scadacodec.com/modbus-exception-code/0x05-acknowledge/) | `01 83 05 81 33` | `00 01 00 00 00 03 01 83 05` | The slave has accepted the request and is processing it, but a long duration of time is required. |
 | `0x06` | [**Slave Device Busy**](https://scadacodec.com/modbus-exception-code/0x06-slave-device-busy/) | `01 83 06 C1 32` | `00 01 00 00 00 03 01 83 06` | The slave is engaged in processing a long-duration program command and cannot accept a new request right now. |
+| `0x08` | [**Memory Parity Error**](https://scadacodec.com/modbus-exception-code/0x08-memory-parity-error/) | `01 83 08 40 F6` | `00 01 00 00 00 03 01 83 08` | The slave attempted to read extended file/record memory (FC20/21) and detected a parity error in memory. |
 | `0x0A` | [**Gateway Path Unavailable**](https://scadacodec.com/modbus-exception-code/0x0a-gateway-path-unavailable/) | `01 83 0A C1 37` | `00 01 00 00 00 03 01 83 0A` | The Modbus TCP-to-RTU gateway could not allocate an internal communication path from input port to output port. |
 | `0x0B` | [**Gateway Target Device Failed to Respond**](https://scadacodec.com/modbus-exception-code/0x0b-gateway-target-device-failed-to-respond/) | `01 83 0B 00 F7` | `00 01 00 00 00 03 01 83 0B` | The Modbus gateway forwarded the request onto the serial bus, but no response came back from the target slave within timeout. |
 

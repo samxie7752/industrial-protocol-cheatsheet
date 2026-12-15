@@ -50,7 +50,7 @@ const hex = '0x' + ((-2144075776) >>> 0).toString(16).toUpperCase().padStart(8, 
 | `0x800A0000` | `-2146828288` | [`Bad_Timeout`](https://scadacodec.com/opc-ua-status-code/0x800a0000-bad-timeout/) | Oversized batch `Read`, PLC CPU scan overload, or firewall silently dropping port `4840`. Chunk reads to 50–100 nodes and raise `RequestTimeout`. |
 | `0x80740000` | `-2139881472` | [`Bad_TypeMismatch`](https://scadacodec.com/opc-ua-status-code/0x80740000-bad-typemismatch/) | Writing JS/Python `Double` to a PLC `Float` (`Float32`), or `Int32` to `Int16`/`UInt16`. Read node `DataType` first and cast Variant explicitly. |
 | `0x801A0000` | `-2145779712` | [`Bad_CertificateUntrusted`](https://scadacodec.com/opc-ua-status-code/0x801a0000-bad-certificateuntrusted/) | First-time handshake before approving client cert on server trust store (Kepware / Ignition / Siemens Web UI). |
-| `0x80770000` | `-2139684864` | [`Bad_TooManySessions`](https://scadacodec.com/opc-ua-status-code/0x80770000-bad-toomanysessions/) | Leaked sessions on reconnect or hitting compact PLC cap (e.g. S7-1200 ~10 sessions). Close cleanly and aggregate via one gateway. |
+| `0x80560000` | `-2141847552` | [`Bad_TooManySessions`](https://scadacodec.com/opc-ua-status-code/0x80560000-bad-toomanysessions/) | Leaked sessions on reconnect or hitting compact PLC cap (e.g. S7-1200 ~10 sessions). Close cleanly and aggregate via one gateway. |
 
 ---
 
@@ -61,7 +61,7 @@ Click any symbolic name to open its dedicated root-cause & PLC/SCADA troubleshoo
 | Hex | Signed Int32 | Symbolic Name & Fix Guide | Severity | Category | Summary |
 |---|---:|---|---|---|---|
 | `0x00000000` | `0` | [`Good`](https://scadacodec.com/opc-ua-status-code/0x00000000-good/) | Good | General | The operation succeeded and the data value is valid. |
-| `0x00A70000` | `10944512` | [`Good_LocalOverride`](https://scadacodec.com/opc-ua-status-code/0x00a70000-good-localoverride/) | Good | DataQuality | The value has been overridden locally (manual force or operator override). |
+| `0x00960000` | `9830400` | [`Good_LocalOverride`](https://scadacodec.com/opc-ua-status-code/0x00960000-good-localoverride/) | Good | DataQuality | The value has been overridden locally (manual force or operator override). |
 | `0x00300000` | `3145728` | [`Good_Clamped`](https://scadacodec.com/opc-ua-status-code/0x00300000-good-clamped/) | Good | DataQuality | The value written was accepted but clamped to the device engineering range. |
 | `0x40000000` | `1073741824` | [`Uncertain`](https://scadacodec.com/opc-ua-status-code/0x40000000-uncertain/) | Uncertain | DataQuality | The quality of the value is uncertain for an unspecified reason. |
 | `0x408F0000` | `1083113472` | [`Uncertain_NoCommunicationLastUsableValue`](https://scadacodec.com/opc-ua-status-code/0x408f0000-uncertain-nocommunicationlastusablevalue/) | Uncertain | Connection | Communication to the data source failed; displaying the last known usable value. |
@@ -107,17 +107,17 @@ Click any symbolic name to open its dedicated root-cause & PLC/SCADA troubleshoo
 | `0x803C0000` | `-2143551488` | [`Bad_OutOfRange`](https://scadacodec.com/opc-ua-status-code/0x803c0000-bad-outofrange/) | Bad | DataQuality | The value is out of the acceptable range. |
 | `0x803D0000` | `-2143485952` | [`Bad_NotSupported`](https://scadacodec.com/opc-ua-status-code/0x803d0000-bad-notsupported/) | Bad | General | The requested operation is not supported. |
 | `0x803E0000` | `-2143420416` | [`Bad_NotFound`](https://scadacodec.com/opc-ua-status-code/0x803e0000-bad-notfound/) | Bad | AddressSpace | A requested item was not found or a search operation ended without success. |
-| `0x80550000` | `-2141913088` | [`Bad_SecurityModeInsufficient`](https://scadacodec.com/opc-ua-status-code/0x80550000-bad-securitymodeinsufficient/) | Bad | Security | The channel security mode is insufficient for the requested operation. |
+| `0x80E60000` | `-2132410368` | [`Bad_SecurityModeInsufficient`](https://scadacodec.com/opc-ua-status-code/0x80e60000-bad-securitymodeinsufficient/) | Bad | Security | The channel security mode is insufficient for the requested operation. |
 | `0x80740000` | `-2139881472` | [`Bad_TypeMismatch`](https://scadacodec.com/opc-ua-status-code/0x80740000-bad-typemismatch/) | Bad | DataQuality | The value supplied for the attribute is not of the same type as the attribute value. |
 | `0x80730000` | `-2139947008` | [`Bad_WriteNotSupported`](https://scadacodec.com/opc-ua-status-code/0x80730000-bad-writenotsupported/) | Bad | Access | The server does not support writing the combination of value, status, and timestamps provided. |
-| `0x80770000` | `-2139684864` | [`Bad_TooManySessions`](https://scadacodec.com/opc-ua-status-code/0x80770000-bad-toomanysessions/) | Bad | Session | The server has reached its maximum number of concurrent sessions. |
-| `0x80780000` | `-2139619328` | [`Bad_TooManySubscriptions`](https://scadacodec.com/opc-ua-status-code/0x80780000-bad-toomanysubscriptions/) | Bad | Session | The server has reached its maximum number of subscriptions. |
+| `0x80560000` | `-2141847552` | [`Bad_TooManySessions`](https://scadacodec.com/opc-ua-status-code/0x80560000-bad-toomanysessions/) | Bad | Session | The server has reached its maximum number of concurrent sessions. |
+| `0x80770000` | `-2139684864` | [`Bad_TooManySubscriptions`](https://scadacodec.com/opc-ua-status-code/0x80770000-bad-toomanysubscriptions/) | Bad | Session | The server has reached its maximum number of subscriptions. |
 | `0x80DB0000` | `-2133131264` | [`Bad_TooManyMonitoredItems`](https://scadacodec.com/opc-ua-status-code/0x80db0000-bad-toomanymonitoreditems/) | Bad | Session | The server has reached its maximum number of monitored items. |
 | `0x80B80000` | `-2135425024` | [`Bad_RequestTooLarge`](https://scadacodec.com/opc-ua-status-code/0x80b80000-bad-requesttoolarge/) | Bad | Connection | The request message size exceeds limits set by the server. |
 | `0x80B90000` | `-2135359488` | [`Bad_ResponseTooLarge`](https://scadacodec.com/opc-ua-status-code/0x80b90000-bad-responsetoolarge/) | Bad | Connection | The response message size exceeds limits set by the client or server. |
 | `0x80830000` | `-2138898432` | [`Bad_TcpEndpointUrlInvalid`](https://scadacodec.com/opc-ua-status-code/0x80830000-bad-tcpendpointurlinvalid/) | Bad | Connection | The server does not recognize the EndpointUrl specified. |
 | `0x80AE0000` | `-2136080384` | [`Bad_ConnectionClosed`](https://scadacodec.com/opc-ua-status-code/0x80ae0000-bad-connectionclosed/) | Bad | Connection | The network connection has been closed. |
-| `0x80AF0000` | `-2136014848` | [`Bad_MaxConnectionsReached`](https://scadacodec.com/opc-ua-status-code/0x80af0000-bad-maxconnectionsreached/) | Bad | Connection | The server has reached its maximum number of TCP/SecureChannel connections. |
+| `0x80B70000` | `-2135490560` | [`Bad_MaxConnectionsReached`](https://scadacodec.com/opc-ua-status-code/0x80b70000-bad-maxconnectionsreached/) | Bad | Connection | The server has reached its maximum number of TCP/SecureChannel connections. |
 
 ---
 
