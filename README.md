@@ -5,7 +5,7 @@
 Practical, field-tested reference tables, bitfield layouts, real packet examples, and copy-paste decoding snippets for **OPC UA**, **Modbus RTU/TCP**, **IEC 60870-5-104 (CP56Time2a)**, and **4–20 mA PLC Analog Scaling**.
 
 > **Prefer an interactive browser-local decoder?**
-> Every reference below has a matching **100% client-side visual SVG tool** (zero server uploads, works offline once loaded) at **[SCADA Codec (scadacodec.com)](https://scadacodec.com/)**.
+> Every reference below has a matching **100% client-side visual SVG tool** (zero server uploads, works offline once loaded) at **[SCADA Codec (scadacodec.com)](https://scadacodec.com/)**, plus a zero-tracking right-click **[Chrome Extension](https://chromewebstore.google.com/detail/dapgebianmlhhjemifmilgoalkjoagdp)** for instant OPC UA & Modbus hex decoding.
 
 ---
 

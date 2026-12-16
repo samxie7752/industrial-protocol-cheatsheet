@@ -5,7 +5,7 @@
 面向 SCADA、PLC 与工业物联网（IIoT）工程师的一线现场速查手册：覆盖 **OPC UA 状态码**、**Modbus RTU/TCP（Float32 字节序与 CRC-16）**、**IEC 60870-5-104（CP56Time2a）** 与 **4–20 mA 西门子 PLC 模拟量换算**，提供真实报文样例与可直接运行的 Python / Go / C / SCL 代码片段。
 
 > **需要交互式在线解码器？**
-> 每一份速查表都配有 **100% 浏览器本地运行的动态 SVG 可视化工具**（工业报文零上传服务器、加载后离线可用）：**[SCADA Codec 中文版 (scadacodec.com/zh/)](https://scadacodec.com/zh/)**。
+> 每一份速查表都配有 **100% 浏览器本地运行的动态 SVG 可视化工具**（工业报文零上传服务器、加载后离线可用）：**[SCADA Codec 中文版 (scadacodec.com/zh/)](https://scadacodec.com/zh/)**，并配套零敏感权限的 **[Chrome 划词解码扩展](https://chromewebstore.google.com/detail/dapgebianmlhhjemifmilgoalkjoagdp)**（任意网页选中 OPC UA / Modbus 十六进制右键秒解）。
 
 ---
 
