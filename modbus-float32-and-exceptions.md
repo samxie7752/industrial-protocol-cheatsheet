@@ -101,6 +101,8 @@ func RegsToFloat32CDAB(reg0, reg1 uint16) float32 {
 #include <stdint.h>
 #include <string.h>
 
+// reg0 / reg1 must be unpacked big-endian from wire bytes: ((uint16_t)rx[0] << 8) | rx[1].
+// Do not cast a raw uint8_t* UART buffer to uint16_t* on little-endian MCUs (flips CDAB -> DCBA).
 float modbus_regs_to_float32_cdab(uint16_t reg0, uint16_t reg1) {
     uint32_t bits = ((uint32_t)reg1 << 16) | reg0; // Word-swap (CDAB)
     float out;
@@ -114,8 +116,11 @@ float modbus_regs_to_float32_cdab(uint16_t reg0, uint16_t reg1) {
 - **Absurd exponents are a filter, not proof (do a two-point check):** Wrong byte order does not always produce `e-41` or `NaN`—it can quietly land on a physically plausible number. For example, `1234.0` in IEEE 754 big-endian is `0x449A4000`; word-swapping it (`CDAB`) gives `0x4000449A` ≈ **`2.004`**, which looks like a normal flow or temperature reading while being off by ~600×. Always verify byte order at **two distinct operating points** or against a second register with a known ratio (e.g., line-to-line vs. phase voltage, `√3 ≈ 1.732`).
 - **Steady wrong value vs. flickering value (torn reads):** An endianness mismatch produces a wrong but *steady* value when the measured quantity is stable. If a steady-state reading jumps or flickers on every poll, suspect a **torn (non-atomic) read**—the two 16-bit registers were fetched in separate requests (or split across two `FC03` frames by a polling optimizer) while the device updated the float in between. Read both registers atomically in a single `FC03`/`FC04` request; for critical tags where polling policy can still split reads, use a fail-safe **double-read guard** (read the pair twice and accept only when both raw bit patterns match so torn reads are rejected instead of silently averaged).
 - **Keep byte order in config, not hardcoded branches:** Key byte-order profiles in your collector configuration by `(vendor, model, firmware)` rather than hardcoding per-vendor rules in decoder code—and store the **commissioning timestamp plus the first verified raw register pair** alongside it, since even the same firmware string can occasionally ship with a changed layout.
+- **MCU / RS-485 transceiver traps (STM32 / ESP32 / AVR):**
+  - *DE/RE direction timing:* Dropping the MAX485 `DE/RE` pin back to receive as soon as the UART TX FIFO empties (`TXE`)—instead of waiting for the shift-register **Transmission Complete (`TC`)** flag (e.g., STM32 hardware DE mode / `USART_FLAG_TC`, or ESP-IDF `uart_wait_tx_done()`)—clips the final stop bit or trailing CRC byte, masquerading as intermittent CRC failures or Gateway Exception `0x0B`.
+  - *Unpack UART bytes big-endian first:* In C on little-endian MCUs, unpack each register from raw RX bytes via `((uint16_t)rx[i] << 8) | rx[i + 1]` before passing `reg0`/`reg1` to `modbus_regs_to_float32_cdab`; casting `uint8_t*` directly to `uint16_t*` silently flips `CDAB` into `DCBA` and risks unaligned access.
 
-*Thanks to [@zediot](https://dev.to/zediot/comment/3palo) on DEV.to for the `1234.0` counterexample, torn-read double-read guard, and commissioning audit-record detail.*
+*Field credits: thanks to [@zediot](https://dev.to/zediot/comment/3palo) for the `1234.0` counterexample, torn-read double-read guard, and commissioning audit-record detail, and to [@gokino](https://dev.to/gokino/comment/3pgjh) for the MCU RS-485 `DE/RE` timing and little-endian `uint16_t` unpacking callouts.*
 
 ---
 
