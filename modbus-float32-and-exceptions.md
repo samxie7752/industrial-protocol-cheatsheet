@@ -142,4 +142,20 @@ When a slave rejects a request, it sets **Bit 7 (`+ 0x80`)** on the Function Cod
 
 ---
 
-👉 **Inspect live RTU/TCP frames, verify CRC-16, and compare all 4 Float32 byte orders online:** [scadacodec.com/tools/modbus-frame-decoder/](https://scadacodec.com/tools/modbus-frame-decoder/)
+## 5. RS-485 Timing (`t1.5 / t3.5`) & TCP-to-RTU Gateway Timeout Budget
+
+Per *Modbus over Serial Line Specification V1.02*, Modbus RTU frames use 11-bit characters (`1 start + 8 data + 1 parity + 1 stop`, or `8N2`) and delimit frame boundaries using silent intervals:
+
+| Baud Rate | 1 Char Time (11 bits) | Max Inter-Char Gap (`t1.5`) | Min Frame Silence (`t3.5`) |
+|---:|---:|---:|---:|
+| `9600` | `1.146 ms` | `1.719 ms` | `4.010 ms` |
+| `19200` | `0.573 ms` | `0.859 ms` | `2.005 ms` |
+| `38400` (`> 19200` fixed) | `0.286 ms` | `0.750 ms` | `1.750 ms` |
+| `115200` (`> 19200` fixed) | `0.095 ms` | `0.750 ms` | `1.750 ms` |
+
+- **Why timeouts cascade on TCP-to-RTU gateways:** Half-duplex RS-485 can only serve one slave at a time. Always keep `SCADA TCP Timeout > Gateway Serial Timeout × (1 + Gateway Retries) + safety margin`, otherwise the SCADA master aborts TCP before the gateway can cleanly return Exception [`0x0B`](https://scadacodec.com/modbus-exception-code/0x0b-gateway-target-device-failed-to-respond/).
+- **Interactive Calculator:** Size exact per-slave round-trip time, multi-slave polling cycles, and safe gateway/SCADA timeout thresholds at **[SCADA Codec — Modbus RS-485 Timing & Gateway Timeout Calculator](https://scadacodec.com/tools/modbus-rs485-timing-calculator/)**.
+
+---
+
+👉 **Inspect live RTU/TCP frames, verify CRC-16, and compare all 4 Float32 byte orders online:** [scadacodec.com/tools/modbus-frame-decoder/](https://scadacodec.com/tools/modbus-frame-decoder/) · **Size RS-485 polling & gateway timeouts:** [scadacodec.com/tools/modbus-rs485-timing-calculator/](https://scadacodec.com/tools/modbus-rs485-timing-calculator/)
